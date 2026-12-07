@@ -1,0 +1,130 @@
+HW7 Part C - replay of the supplied paper histories
+gamma = 1.0, alpha = 0.1, all values/Q start at 0, V(END) = 0
+
+States (data/states.csv):
+  A: player sum 18, dealer shows 6, usable ace 0
+  B: player sum 20, dealer shows 6, usable ace 0
+  C: player sum 17, dealer shows 6, usable ace 1
+  D: player sum 17, dealer shows 6, usable ace 0
+  E: player sum 21, dealer shows 6, usable ace 0
+
+Fixed policy (hit below 20, stick at 20-21): A->hit, B->stick, C->hit, D->hit, E->stick
+Every action in the supplied histories agrees with this policy: True
+
+========================================================================
+1. MODEL-BASED LEARNING
+========================================================================
+Counts, estimated probabilities and mean rewards:
+  N(A,stick) = 0   (unobserved - the model knows nothing about it)
+  N(A,hit) = 3; -> B: 2; T = 2/3 = 0.666667; mean reward = +0.000000
+  N(A,hit) = 3; -> END: 1; T = 1/3 = 0.333333; mean reward = -1.000000
+  N(B,stick) = 2; -> END: 2; T = 2/2 = 1.000000; mean reward = +0.000000
+  N(B,hit) = 0   (unobserved - the model knows nothing about it)
+  N(C,stick) = 0   (unobserved - the model knows nothing about it)
+  N(C,hit) = 1; -> D: 1; T = 1/1 = 1.000000; mean reward = +0.000000
+  N(D,stick) = 0   (unobserved - the model knows nothing about it)
+  N(D,hit) = 1; -> E: 1; T = 1/1 = 1.000000; mean reward = +0.000000
+  N(E,stick) = 1; -> END: 1; T = 1/1 = 1.000000; mean reward = +0.000000
+  N(E,hit) = 0   (unobserved - the model knows nothing about it)
+
+Synchronous policy evaluation, V0 = 0, 2 sweeps (no max over actions):
+  Sweep 1:
+    V1(A) = 0.6667*(+0+0.0000) + 0.3333*(-1+0.0000) = -0.333333
+    V1(B) = 1.0000*(+0+0.0000) = +0.000000
+    V1(C) = 1.0000*(+0+0.0000) = +0.000000
+    V1(D) = 1.0000*(+0+0.0000) = +0.000000
+    V1(E) = 1.0000*(+0+0.0000) = +0.000000
+  Sweep 2:
+    V2(A) = 0.6667*(+0+0.0000) + 0.3333*(-1+0.0000) = -0.333333
+    V2(B) = 1.0000*(+0+0.0000) = +0.000000
+    V2(C) = 1.0000*(+0+0.0000) = +0.000000
+    V2(D) = 1.0000*(+0+0.0000) = +0.000000
+    V2(E) = 1.0000*(+0+0.0000) = +0.000000
+  Unobserved pairs (not used by the fixed policy): (A,stick), (B,hit), (C,stick), (D,stick), (E,hit)
+
+========================================================================
+2. DIRECT EVALUATION (every-visit Monte Carlo, one pass)
+========================================================================
+  Game 1 step 1: state A, return from here to the end = +1.000000
+  Game 1 step 2: state B, return from here to the end = +1.000000
+  Game 2 step 1: state A, return from here to the end = -1.000000
+  Game 3 step 1: state C, return from here to the end = +0.000000
+  Game 3 step 2: state D, return from here to the end = +0.000000
+  Game 3 step 3: state E, return from here to the end = +0.000000
+  Game 4 step 1: state A, return from here to the end = -1.000000
+  Game 4 step 2: state B, return from here to the end = -1.000000
+  Averages:
+    V(A) = -1.000000 / 3 = -0.333333   (samples: 3)
+    V(B) = +0.000000 / 2 = +0.000000   (samples: 2)
+    V(C) = +0.000000 / 1 = +0.000000   (samples: 1)
+    V(D) = +0.000000 / 1 = +0.000000   (samples: 1)
+    V(E) = +0.000000 / 1 = +0.000000   (samples: 1)
+
+========================================================================
+3. TD(0), alpha = 0.1, 2 passes without resetting values
+========================================================================
+  Pass 1:
+    G1 step 1  A->B: old V(A) = +0.000000, r = +0, V(B) = +0.000000, target = +0.000000, new V(A) = +0.000000
+    G1 step 2  B->END: old V(B) = +0.000000, r = +1, V(END) = +0.000000, target = +1.000000, new V(B) = +0.100000
+    G2 step 1  A->END: old V(A) = +0.000000, r = -1, V(END) = +0.000000, target = -1.000000, new V(A) = -0.100000
+    G3 step 1  C->D: old V(C) = +0.000000, r = +0, V(D) = +0.000000, target = +0.000000, new V(C) = +0.000000
+    G3 step 2  D->E: old V(D) = +0.000000, r = +0, V(E) = +0.000000, target = +0.000000, new V(D) = +0.000000
+    G3 step 3  E->END: old V(E) = +0.000000, r = +0, V(END) = +0.000000, target = +0.000000, new V(E) = +0.000000
+    G4 step 1  A->B: old V(A) = -0.100000, r = +0, V(B) = +0.100000, target = +0.100000, new V(A) = -0.080000
+    G4 step 2  B->END: old V(B) = +0.100000, r = -1, V(END) = +0.000000, target = -1.000000, new V(B) = -0.010000
+    After the pass: A = -0.080000, B = -0.010000, C = +0.000000, D = +0.000000, E = +0.000000
+  Pass 2:
+    G1 step 1  A->B: old V(A) = -0.080000, r = +0, V(B) = -0.010000, target = -0.010000, new V(A) = -0.073000
+    G1 step 2  B->END: old V(B) = -0.010000, r = +1, V(END) = +0.000000, target = +1.000000, new V(B) = +0.091000
+    G2 step 1  A->END: old V(A) = -0.073000, r = -1, V(END) = +0.000000, target = -1.000000, new V(A) = -0.165700
+    G3 step 1  C->D: old V(C) = +0.000000, r = +0, V(D) = +0.000000, target = +0.000000, new V(C) = +0.000000
+    G3 step 2  D->E: old V(D) = +0.000000, r = +0, V(E) = +0.000000, target = +0.000000, new V(D) = +0.000000
+    G3 step 3  E->END: old V(E) = +0.000000, r = +0, V(END) = +0.000000, target = +0.000000, new V(E) = +0.000000
+    G4 step 1  A->B: old V(A) = -0.165700, r = +0, V(B) = +0.091000, target = +0.091000, new V(A) = -0.140030
+    G4 step 2  B->END: old V(B) = +0.091000, r = -1, V(END) = +0.000000, target = -1.000000, new V(B) = -0.018100
+    After the pass: A = -0.140030, B = -0.018100, C = +0.000000, D = +0.000000, E = +0.000000
+
+========================================================================
+4. Q-LEARNING, alpha = 0.1, fresh zero table, 2 passes
+========================================================================
+  Pass 1:
+    G1 step 1  (A,hit) -> B: old Q = +0.000000, r = +0, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +0.000000, new Q = +0.000000
+    G1 step 2  (B,stick) -> END: old Q = +0.000000, r = +1, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +1.000000, new Q = +0.100000
+    G2 step 1  (A,hit) -> END: old Q = +0.000000, r = -1, max over {hit +0.000000, stick +0.000000} = +0.000000, target = -1.000000, new Q = -0.100000
+    G3 step 1  (C,hit) -> D: old Q = +0.000000, r = +0, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +0.000000, new Q = +0.000000
+    G3 step 2  (D,hit) -> E: old Q = +0.000000, r = +0, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +0.000000, new Q = +0.000000
+    G3 step 3  (E,stick) -> END: old Q = +0.000000, r = +0, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +0.000000, new Q = +0.000000
+    G4 step 1  (A,hit) -> B: old Q = -0.100000, r = +0, max over {hit +0.000000, stick +0.100000} = +0.100000, target = +0.100000, new Q = -0.080000
+    G4 step 2  (B,stick) -> END: old Q = +0.100000, r = -1, max over {hit +0.000000, stick +0.000000} = +0.000000, target = -1.000000, new Q = -0.010000
+  Pass 2:
+    G1 step 1  (A,hit) -> B: old Q = -0.080000, r = +0, max over {hit +0.000000, stick -0.010000} = +0.000000, target = +0.000000, new Q = -0.072000
+    G1 step 2  (B,stick) -> END: old Q = -0.010000, r = +1, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +1.000000, new Q = +0.091000
+    G2 step 1  (A,hit) -> END: old Q = -0.072000, r = -1, max over {hit +0.000000, stick +0.000000} = +0.000000, target = -1.000000, new Q = -0.164800
+    G3 step 1  (C,hit) -> D: old Q = +0.000000, r = +0, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +0.000000, new Q = +0.000000
+    G3 step 2  (D,hit) -> E: old Q = +0.000000, r = +0, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +0.000000, new Q = +0.000000
+    G3 step 3  (E,stick) -> END: old Q = +0.000000, r = +0, max over {hit +0.000000, stick +0.000000} = +0.000000, target = +0.000000, new Q = +0.000000
+    G4 step 1  (A,hit) -> B: old Q = -0.164800, r = +0, max over {hit +0.000000, stick +0.091000} = +0.091000, target = +0.091000, new Q = -0.139220
+    G4 step 2  (B,stick) -> END: old Q = +0.091000, r = -1, max over {hit +0.000000, stick +0.000000} = +0.000000, target = -1.000000, new Q = -0.018100
+
+Final Q-table and greedy actions:
+  A: Q(hit) = -0.139220, Q(stick) = +0.000000  -> greedy: stick   [stick never tried]
+  B: Q(hit) = +0.000000, Q(stick) = -0.018100  -> greedy: hit   [hit never tried]
+  C: Q(hit) = +0.000000, Q(stick) = +0.000000  -> greedy: tie (hit = stick)   [stick never tried]
+  D: Q(hit) = +0.000000, Q(stick) = +0.000000  -> greedy: tie (hit = stick)   [stick never tried]
+  E: Q(hit) = +0.000000, Q(stick) = +0.000000  -> greedy: tie (hit = stick)   [hit never tried]
+
+Final state-value tables of the three evaluation methods:
+  state | model-based V2 | Monte Carlo | TD(0), 2 passes
+    A   |    -0.333333   |  -0.333333  |  -0.140030
+    B   |    +0.000000   |  +0.000000  |  -0.018100
+    C   |    +0.000000   |  +0.000000  |  +0.000000
+    D   |    +0.000000   |  +0.000000  |  +0.000000
+    E   |    +0.000000   |  +0.000000  |  +0.000000
+
+========================================================================
+PAPER vs PROGRAM
+========================================================================
+  Model-based : 22/22 entries match, largest |difference| = 0.00e+00
+  Monte Carlo : 18/18 entries match, largest |difference| = 0.00e+00
+  TD(0)       : 21/21 entries match, largest |difference| = 2.78e-17
+  Q-learning  : 26/26 entries match, largest |difference| = 1.39e-17

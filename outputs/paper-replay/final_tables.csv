@@ -1,0 +1,6 @@
+state,Q_hit,Q_stick,greedy,untried,V_model_sweep2,V_monte_carlo,V_td0
+A,-0.13922,0.0,stick,stick never tried,-0.3333333333333333,-0.3333333333333333,-0.14003000000000002
+B,0.0,-0.018100000000000005,hit,hit never tried,0.0,0.0,-0.018100000000000005
+C,0.0,0.0,tie (hit = stick),stick never tried,0.0,0.0,0.0
+D,0.0,0.0,tie (hit = stick),stick never tried,0.0,0.0,0.0
+E,0.0,0.0,tie (hit = stick),hit never tried,0.0,0.0,0.0

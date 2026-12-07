@@ -1,0 +1,16 @@
+Fixed-policy evaluation (hit below 20, stick at 20-21)
+
+seed 11: 10000 complete games, cut-offs excluded: 0; wins 2991, losses 6415, draws 594, mean reward -0.3424
+  seed 11, after 100 games: 96 states visited; model-based converged = True in 6 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+  seed 11, after 1000 games: 243 states visited; model-based converged = True in 12 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+  seed 11, after 10000 games: 280 states visited; model-based converged = True in 11 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+seed 22: 10000 complete games, cut-offs excluded: 0; wins 2940, losses 6447, draws 613, mean reward -0.3507
+  seed 22, after 100 games: 116 states visited; model-based converged = True in 6 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+  seed 22, after 1000 games: 245 states visited; model-based converged = True in 10 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+  seed 22, after 10000 games: 280 states visited; model-based converged = True in 11 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+seed 33: 10000 complete games, cut-offs excluded: 0; wins 2904, losses 6489, draws 607, mean reward -0.3585
+  seed 33, after 100 games: 118 states visited; model-based converged = True in 5 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+  seed 33, after 1000 games: 247 states visited; model-based converged = True in 11 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+  seed 33, after 10000 games: 280 states visited; model-based converged = True in 11 sweeps (tolerance 1e-06, max 10000); states with unobserved policy action = 0; values affected by missing successors = 0
+
+Only the policy action is ever observed in a visited state, so the other action is unobserved there; policy evaluation does not need it. Unvisited states have no estimate and are shown as '.' (they are not filled with zeros or with rules of the game).

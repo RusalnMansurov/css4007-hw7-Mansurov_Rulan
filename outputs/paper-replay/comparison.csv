@@ -1,0 +1,88 @@
+method,state_action,sweep_pass_update,paper_result,program_result,difference,explanation
+Model-based,"T(A,hit,B)",counts,0.6666666666666666,0.6666666666666666,0.0,exact match
+Model-based,"R(A,hit,B)",counts,0.0,0.0,0.0,exact match
+Model-based,"T(A,hit,END)",counts,0.3333333333333333,0.3333333333333333,0.0,exact match
+Model-based,"R(A,hit,END)",counts,-1.0,-1.0,0.0,exact match
+Model-based,"T(B,stick,END)",counts,1.0,1.0,0.0,exact match
+Model-based,"R(B,stick,END)",counts,0.0,0.0,0.0,exact match
+Model-based,"T(C,hit,D)",counts,1.0,1.0,0.0,exact match
+Model-based,"R(C,hit,D)",counts,0.0,0.0,0.0,exact match
+Model-based,"T(D,hit,E)",counts,1.0,1.0,0.0,exact match
+Model-based,"R(D,hit,E)",counts,0.0,0.0,0.0,exact match
+Model-based,"T(E,stick,END)",counts,1.0,1.0,0.0,exact match
+Model-based,"R(E,stick,END)",counts,0.0,0.0,0.0,exact match
+Model-based,V(A),sweep 1,-0.3333333333333333,-0.3333333333333333,0.0,exact match
+Model-based,V(B),sweep 1,0.0,0.0,0.0,exact match
+Model-based,V(C),sweep 1,0.0,0.0,0.0,exact match
+Model-based,V(D),sweep 1,0.0,0.0,0.0,exact match
+Model-based,V(E),sweep 1,0.0,0.0,0.0,exact match
+Model-based,V(A),sweep 2,-0.3333333333333333,-0.3333333333333333,0.0,exact match
+Model-based,V(B),sweep 2,0.0,0.0,0.0,exact match
+Model-based,V(C),sweep 2,0.0,0.0,0.0,exact match
+Model-based,V(D),sweep 2,0.0,0.0,0.0,exact match
+Model-based,V(E),sweep 2,0.0,0.0,0.0,exact match
+Monte Carlo,G(A),game 1 step 1,1.0,1.0,0.0,exact match
+Monte Carlo,G(B),game 1 step 2,1.0,1.0,0.0,exact match
+Monte Carlo,G(A),game 2 step 1,-1.0,-1.0,0.0,exact match
+Monte Carlo,G(C),game 3 step 1,0.0,0.0,0.0,exact match
+Monte Carlo,G(D),game 3 step 2,0.0,0.0,0.0,exact match
+Monte Carlo,G(E),game 3 step 3,0.0,0.0,0.0,exact match
+Monte Carlo,G(A),game 4 step 1,-1.0,-1.0,0.0,exact match
+Monte Carlo,G(B),game 4 step 2,-1.0,-1.0,0.0,exact match
+Monte Carlo,V(A),average,-0.3333333333333333,-0.3333333333333333,0.0,exact match
+Monte Carlo,N(A),sample count,3,3,0,exact match
+Monte Carlo,V(B),average,0.0,0.0,0.0,exact match
+Monte Carlo,N(B),sample count,2,2,0,exact match
+Monte Carlo,V(C),average,0.0,0.0,0.0,exact match
+Monte Carlo,N(C),sample count,1,1,0,exact match
+Monte Carlo,V(D),average,0.0,0.0,0.0,exact match
+Monte Carlo,N(D),sample count,1,1,0,exact match
+Monte Carlo,V(E),average,0.0,0.0,0.0,exact match
+Monte Carlo,N(E),sample count,1,1,0,exact match
+TD(0),V(A),"pass 1, game 1 step 1",0.0,0.0,0.0,exact match
+TD(0),V(B),"pass 1, game 1 step 2",0.1,0.1,0.0,exact match
+TD(0),V(A),"pass 1, game 2 step 1",-0.1,-0.1,0.0,exact match
+TD(0),V(C),"pass 1, game 3 step 1",0.0,0.0,0.0,exact match
+TD(0),V(D),"pass 1, game 3 step 2",0.0,0.0,0.0,exact match
+TD(0),V(E),"pass 1, game 3 step 3",0.0,0.0,0.0,exact match
+TD(0),V(A),"pass 1, game 4 step 1",-0.08,-0.08,0.0,exact match
+TD(0),V(B),"pass 1, game 4 step 2",-0.01,-0.010000000000000009,-8.673617379884035e-18,match (floating-point rounding only)
+TD(0),V(A),"pass 2, game 1 step 1",-0.073,-0.07300000000000001,-1.3877787807814457e-17,match (floating-point rounding only)
+TD(0),V(B),"pass 2, game 1 step 2",0.091,0.091,0.0,exact match
+TD(0),V(A),"pass 2, game 2 step 1",-0.1657,-0.16570000000000001,-2.7755575615628914e-17,match (floating-point rounding only)
+TD(0),V(C),"pass 2, game 3 step 1",0.0,0.0,0.0,exact match
+TD(0),V(D),"pass 2, game 3 step 2",0.0,0.0,0.0,exact match
+TD(0),V(E),"pass 2, game 3 step 3",0.0,0.0,0.0,exact match
+TD(0),V(A),"pass 2, game 4 step 1",-0.14003,-0.14003000000000002,-2.7755575615628914e-17,match (floating-point rounding only)
+TD(0),V(B),"pass 2, game 4 step 2",-0.0181,-0.018100000000000005,-3.469446951953614e-18,match (floating-point rounding only)
+TD(0),V(A),final,-0.14003,-0.14003000000000002,-2.7755575615628914e-17,match (floating-point rounding only)
+TD(0),V(B),final,-0.0181,-0.018100000000000005,-3.469446951953614e-18,match (floating-point rounding only)
+TD(0),V(C),final,0.0,0.0,0.0,exact match
+TD(0),V(D),final,0.0,0.0,0.0,exact match
+TD(0),V(E),final,0.0,0.0,0.0,exact match
+Q-learning,"Q(A,hit)","pass 1, game 1 step 1",0.0,0.0,0.0,exact match
+Q-learning,"Q(B,stick)","pass 1, game 1 step 2",0.1,0.1,0.0,exact match
+Q-learning,"Q(A,hit)","pass 1, game 2 step 1",-0.1,-0.1,0.0,exact match
+Q-learning,"Q(C,hit)","pass 1, game 3 step 1",0.0,0.0,0.0,exact match
+Q-learning,"Q(D,hit)","pass 1, game 3 step 2",0.0,0.0,0.0,exact match
+Q-learning,"Q(E,stick)","pass 1, game 3 step 3",0.0,0.0,0.0,exact match
+Q-learning,"Q(A,hit)","pass 1, game 4 step 1",-0.08,-0.08,0.0,exact match
+Q-learning,"Q(B,stick)","pass 1, game 4 step 2",-0.01,-0.010000000000000009,-8.673617379884035e-18,match (floating-point rounding only)
+Q-learning,"Q(A,hit)","pass 2, game 1 step 1",-0.072,-0.07200000000000001,-1.3877787807814457e-17,match (floating-point rounding only)
+Q-learning,"Q(B,stick)","pass 2, game 1 step 2",0.091,0.091,0.0,exact match
+Q-learning,"Q(A,hit)","pass 2, game 2 step 1",-0.1648,-0.1648,0.0,exact match
+Q-learning,"Q(C,hit)","pass 2, game 3 step 1",0.0,0.0,0.0,exact match
+Q-learning,"Q(D,hit)","pass 2, game 3 step 2",0.0,0.0,0.0,exact match
+Q-learning,"Q(E,stick)","pass 2, game 3 step 3",0.0,0.0,0.0,exact match
+Q-learning,"Q(A,hit)","pass 2, game 4 step 1",-0.13922,-0.13922,0.0,exact match
+Q-learning,"Q(B,stick)","pass 2, game 4 step 2",-0.0181,-0.018100000000000005,-3.469446951953614e-18,match (floating-point rounding only)
+Q-learning,"Q(A,stick)",final,0.0,0.0,0.0,exact match
+Q-learning,"Q(A,hit)",final,-0.13922,-0.13922,0.0,exact match
+Q-learning,"Q(B,stick)",final,-0.0181,-0.018100000000000005,-3.469446951953614e-18,match (floating-point rounding only)
+Q-learning,"Q(B,hit)",final,0.0,0.0,0.0,exact match
+Q-learning,"Q(C,stick)",final,0.0,0.0,0.0,exact match
+Q-learning,"Q(C,hit)",final,0.0,0.0,0.0,exact match
+Q-learning,"Q(D,stick)",final,0.0,0.0,0.0,exact match
+Q-learning,"Q(D,hit)",final,0.0,0.0,0.0,exact match
+Q-learning,"Q(E,stick)",final,0.0,0.0,0.0,exact match
+Q-learning,"Q(E,hit)",final,0.0,0.0,0.0,exact match
